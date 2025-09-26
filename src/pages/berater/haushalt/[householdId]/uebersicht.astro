@@ -1,0 +1,27 @@
+---
+export const prerender = false;
+import ClientLayout from "@/layouts/ClientLayout.astro";
+const { householdId } = Astro.params;
+---
+
+<ClientLayout>
+  <dx-container color="transparent" type="page">
+    <h3>HouseholdId: {householdId}</h3>
+  </dx-container>
+  <household-dashboard household-id={householdId}></household-dashboard>
+  <dx-container color="transparent" type="page">
+    <div class="footer">
+      <a href="/">Back</a>
+    </div>
+  </dx-container>
+</ClientLayout>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+  import { token } from "@/store/auth";
+
+  document.addEventListener("switchHousehold", () => {
+    navigate("/berater/haushalt");
+    token.set(null);
+  });
+</script>

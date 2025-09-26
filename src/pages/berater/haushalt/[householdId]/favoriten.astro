@@ -1,0 +1,24 @@
+---
+export const prerender = false;
+import ClientLayout from "@/layouts/ClientLayout.astro";
+const { householdId } = Astro.params;
+---
+
+<ClientLayout>
+  <dx-container color="transparent" type="page">
+    <h3>HouseholdId: {householdId}</h3>
+  </dx-container>
+  <favorites-page></favorites-page>
+</ClientLayout>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+
+  document.addEventListener("navigateBack", (event) => {
+    if (history.length > 1) {
+      history.back();
+    } else {
+      navigate("/");
+    }
+  });
+</script>

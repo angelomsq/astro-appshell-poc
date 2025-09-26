@@ -1,0 +1,15 @@
+---
+export const prerender = false;
+import ClientLayout from "@/layouts/ClientLayout.astro";
+const { householdId } = Astro.params;
+---
+
+<ClientLayout>
+  <dx-container color="transparent" type="page">
+    <h1>Investment Overview</h1>
+    <h3>HouseholdId: {householdId}</h3>
+    <div class="footer">
+      <a href="/budget/haushalt/{householdId}/analyse/sparbetrag">Back</a>
+    </div>
+  </dx-container>
+</ClientLayout>

@@ -1,0 +1,23 @@
+---
+import ClientLayout from "@/layouts/ClientLayout.astro";
+---
+
+<ClientLayout>
+  <household-dashboard></household-dashboard>
+  <dx-container color="transparent" type="page">
+    <div class="footer">
+      <a href="/">Back</a>
+    </div>
+  </dx-container>
+</ClientLayout>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+  import { token } from "@/store/auth";
+
+  document.addEventListener("selectedHousehold", (event) => {
+    const customEvent = event as CustomEvent;
+    navigate(`/berater/haushalt/${customEvent.detail}/uebersicht`);
+    token.set("sample-token");
+  });
+</script>

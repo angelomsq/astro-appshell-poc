@@ -1,0 +1,16 @@
+{
+  "name": "astro-appshell",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@dvag/dfs-design-system": "file:dvag-dfs-design-system-0.0.1.tgz",
+    "astro": "^5.13.10",
+    "nanostores": "^1.0.1"
+  }
+}
